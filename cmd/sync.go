@@ -98,7 +98,7 @@ func isAborted(err error) bool {
 // verify is set the sync status is re-checked right before acting, which is
 // what the interactive flow needs because the user picks repositories blind.
 func createSyncPRs(ctx context.Context, client *github.Client, profile *config.Profile, repos []string, verify bool) {
-	fmt.Println("\nStarting sync process concurrently...")
+	fmt.Println("\nStarting sync process...")
 
 	var wg sync.WaitGroup
 	sem := make(chan struct{}, 5)

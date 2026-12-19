@@ -376,7 +376,7 @@ func screenForMerge(ctx context.Context, client *github.Client, repo string) mer
 // applyMerges merges every approved pull request and returns how many failed.
 func applyMerges(ctx context.Context, client *github.Client, profile *config.Profile,
 	items []mergeResult, method string) int {
-	fmt.Printf("\n⏳ Merging %d %s concurrently...\n",
+	fmt.Printf("\n⏳ Merging %d %s...\n",
 		len(items), plural(len(items), "pull request", "pull requests"))
 
 	var wg sync.WaitGroup

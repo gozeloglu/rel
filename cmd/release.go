@@ -121,7 +121,7 @@ func fetchLatestTags(ctx context.Context, client *github.Client, repos []string,
 		return
 	}
 
-	fmt.Println("\n⏳ Fetching latest tags concurrently...")
+	fmt.Println("\n⏳ Fetching latest tags...")
 
 	var wg sync.WaitGroup
 	var mu sync.Mutex
@@ -186,7 +186,7 @@ func promptVersions(repos []string, tags map[string]string, entered map[string]s
 // applyRelease creates the release branch and pull request for every approved
 // repository.
 func applyRelease(ctx context.Context, client *github.Client, profile *config.Profile, items []releaseItem) error {
-	fmt.Println("\n⏳ Starting release processes concurrently...")
+	fmt.Println("\n⏳ Starting release processes...")
 
 	var wg sync.WaitGroup
 	var mu sync.Mutex
